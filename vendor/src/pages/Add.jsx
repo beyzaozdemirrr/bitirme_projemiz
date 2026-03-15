@@ -112,7 +112,16 @@ const Add = ({ isEditMode = false, setEditing = null }) => {
         setEmpImage(null);
         setEmpServices([]);
     };
-
+    const removeService = (targetId) => {
+    // 1. Hizmeti sil
+    setServices(prev => prev.filter(s => s._id !== targetId));
+    
+    // 2. Bu hizmeti veren çalışanlardan da bu hizmeti kaldır
+    setEmployees(prev => prev.map(emp => ({
+        ...emp,
+        services: emp.services.filter(sId => sId !== targetId)
+    })));
+};
     const removeEmployee = (targetId) => {
         if (!targetId) return;
         setEmployees(prev => prev.filter(emp => emp._id !== targetId));
@@ -232,10 +241,22 @@ const Add = ({ isEditMode = false, setEditing = null }) => {
 
             {services.length > 0 && <p className="text-sm font-medium mt-2">Verilen hizmetler:</p>}
             {services.map(s => (
-                <div key={s._id} className="flex justify-between items-center px-4 py-3 rounded-lg border bg-gray-50 shadow-sm transition hover:shadow-md hover:border-black group">
-                    <div className="flex flex-col"><span className="font-semibold text-sm">{s.name} - {s.price} ₺</span></div>
-                </div>
-            ))}
+    <div key={s._id} className="flex justify-between items-center px-4 py-3 rounded-lg border bg-gray-50 shadow-sm transition hover:shadow-md hover:border-black group">
+        <div className="flex flex-col">
+            <span className="font-semibold text-sm">{s.name} - {s.price} ₺</span>
+        </div>
+        {/* SİLME BUTONU */}
+        <button 
+            type="button" 
+            onClick={() => removeService(s._id)} 
+            className="text-red-500 hover:bg-red-50 p-2 rounded-full transition-all"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+            </svg>
+        </button>
+    </div>
+))}
 
             {/* EMPLOYEES */}
             <div className="flex flex-col gap-2">
