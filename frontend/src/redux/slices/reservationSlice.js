@@ -62,7 +62,7 @@ export const createReservation = createAsyncThunk(
                     serviceId,
                     date,
                     time,
-                    client: clientId
+                    client: clientId,
                 },
                 { withCredentials: true }
             )

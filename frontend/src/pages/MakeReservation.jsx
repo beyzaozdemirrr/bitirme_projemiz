@@ -40,7 +40,7 @@ const MakeReservation = () => {
     /* 🔹 Filtrelenmiş çalışanlar (Aynı) */
     const filteredEmployees = selectedService
         ? shopData.employees.filter(emp =>
-            emp.services.includes(selectedService._id || selectedService.id)  
+            emp.services.includes(selectedService._id || selectedService.id)
         )
         : shopData.employees;
 
@@ -73,10 +73,10 @@ const MakeReservation = () => {
                 </div>
             </div>
 
-            {selectedEmployee && (
+            {selectedEmployee && selectedService && (
                 <div className='flex justify-center mt-8'>
                     <button
-                        onClick={() => navigate(`/shop/${shopId}/make-reservation/${slugify(selectedService?.name|| 'hizmet')}/${selectedService?._id || selectedService?.id}/${slugify(selectedEmployee?.name || 'calisan')}/${selectedEmployee?._id || selectedEmployee?.id}`)}
+                        onClick={() => navigate(`/shop/${shopId}/make-reservation/${slugify(selectedService?.name || 'hizmet')}/${selectedService?._id || selectedService?.id}/${slugify(selectedEmployee?.name || 'calisan')}/${selectedEmployee?._id || selectedEmployee?.id}`)}
                         className='bg-blue-500 text-white px-6 py-2 rounded-full hover:bg-blue-600 transition'
                     >
                         Randevu Seç

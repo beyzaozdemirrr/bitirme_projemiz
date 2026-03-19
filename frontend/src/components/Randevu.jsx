@@ -20,25 +20,24 @@ const Randevu = () => {
         };
     };
 
-    const bugun = new Date();
-    bugun.setHours(0, 0, 0, 0);
-
     const filtrelenmis = useMemo(() => {
         const randevular = reservations || [];
+        const simdi = new Date();
 
         return randevular.filter((r) => {
-            if (!r.date) return false;
+            if (!r.date || !r.time) return false;
 
-            const randevuTarihi = new Date(r.date);
-            randevuTarihi.setHours(0, 0, 0, 0);
+            // r.date = "2026-03-22"
+            // r.time = "10:00"
+            const randevuDateTime = new Date(`${r.date}T${r.time}:00`);
 
             if (filtre === 'yaklasan') {
-                return randevuTarihi >= bugun && r.status !== 'cancelled';
+                return randevuDateTime >= simdi && r.status !== 'cancelled';
             }
 
             if (filtre === 'gecmis') {
                 return (
-                    randevuTarihi < bugun ||
+                    randevuDateTime < simdi ||
                     r.status === 'completed' ||
                     r.status === 'cancelled'
                 );
@@ -148,7 +147,7 @@ const Randevu = () => {
                                         </p>
                                     </div>
 
-                                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-12 flex-1 text-sm font-bold">
+                                    <div className="grid grid-cols-2 md:grid-cols-5 gap-4 lg:gap-12 flex-1 text-sm font-bold">
                                         <div className="flex flex-col gap-1">
                                             <p className="text-[9px] text-gray-300 uppercase font-black tracking-widest">
                                                 Mağaza
